@@ -3,7 +3,7 @@ import {
   LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer
 } from "recharts";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"\;
+const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const formatCurrency = (val) => {
   if (val >= 1_000_000) return `£${(val / 1_000_000).toFixed(1)}M`;
