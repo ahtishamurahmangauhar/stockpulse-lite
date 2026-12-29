@@ -1,5 +1,28 @@
+:root {
+  --bg-page: #f8fafc;      /* crisp slate light background */
+  --bg-card: #ffffff;      /* white cards */
+  --border-card: #e2e8f0;  /* soft slate border */
+  --text-primary: #0f172a; /* dark slate text */
+  --text-muted: #64748b;   /* muted gray text */
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;      /* modern dark background */
+  --bg-card: #1e293b;      /* elevated dark cards */
+  --border-card: #334155;  /* subtle dark border */
+  --text-primary: #f8fafc; /* crisp white text */
+  --text-muted: #94a3b8;   /* muted slate text */
+}
+
 body {
-  margin: 0;
-  background: #f8fafc;
-  color: #0f172a;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
