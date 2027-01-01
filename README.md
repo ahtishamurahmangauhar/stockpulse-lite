@@ -35,6 +35,6 @@ Runs at `http://localhost:5173`.
 docker-compose up --build
 ```
 
-## Render Deployment
+## Render Deployments
 - **Backend**: Deploy `backend/` as a Render Web Service (Docker runtime) with `OPENAI_API_KEY` and `FRONTEND_URL`.
 - **Frontend**: Deploy `frontend/` as a Render Static Site (`npm run build`, publish `dist`) with `VITE_API_URL` set to the deployed backend URL.
