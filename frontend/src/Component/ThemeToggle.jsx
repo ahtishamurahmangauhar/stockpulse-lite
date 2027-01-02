@@ -1,37 +1,25 @@
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Moon, Sun } from "./icons.jsx";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("stockpulse-theme") || "light";
-  });
+  const [theme, setTheme] = useState(() => localStorage.getItem("stockpulse-theme") || "light");
+  const dark = theme === "dark";
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("stockpulse-theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
   return (
     <button
-      onClick={toggleTheme}
-      aria-label="Toggle dark/light theme"
-      className="theme-card flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium shadow-sm hover:opacity-90 transition cursor-pointer"
+      type="button"
+      className="icon-button"
+      aria-label="Dark theme"
+      aria-pressed={dark}
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+      onClick={() => setTheme(dark ? "light" : "dark")}
     >
-      {theme === "light" ? (
-        <>
-          <Moon className="h-4 w-4 text-slate-700" />
-          <span>Dark</span>
-        </>
-      ) : (
-        <>
-          <Sun className="h-4 w-4 text-amber-400" />
-          <span>Light</span>
-        </>
-      )}
+      {dark ? <Sun /> : <Moon />}
     </button>
   );
 }
